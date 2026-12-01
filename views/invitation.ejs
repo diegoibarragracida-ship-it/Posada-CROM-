@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Posada CROM · Invitación</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"></head><body class="inv">
+<div class="snow" id="snow"></div>
+<main class="card">
+  <div class="garland">🎄 ✨ 🔔 ✨ 🎄</div>
+  <p class="small">Con alegría te invita</p>
+  <h2 class="host"><%= EVENT.host %></h2>
+  <p class="small">a la tradicional</p>
+  <h1 class="script">Posada CROM</h1>
+  <div class="divider">❄</div>
+  <p class="for">Invitación para</p>
+  <h3 class="guest"><%= guest.name %></h3>
+  <p class="small"><%= guest.passes %> <%= guest.passes === 1 ? 'pase' : 'pases' %></p>
+  <div class="details">
+    <div><span>📅</span><b><%= EVENT.dateText %></b></div>
+    <div><span>🕕</span><b><%= EVENT.time %></b></div>
+    <div><span>📍</span><b><%= EVENT.place %></b></div>
+  </div>
+  <div class="count" id="count" data-date="<%= EVENT.date %>"></div>
+  <a class="btn ghost" href="<%= EVENT.maps %>" target="_blank" rel="noopener">Ver ubicación</a>
+  <hr>
+  <% if (sent) { %><p class="thanks">🎁 ¡Gracias! Tu respuesta fue registrada.</p><% } %>
+  <% if (guest.status !== 'pendiente') { %>
+    <p class="status <%= guest.status %>"><%= guest.status === 'confirmado' ? `Confirmaste ${guest.confirmed} asistente(s)` : 'Indicaste que no podrás asistir' %></p>
+    <p class="small">Puedes cambiar tu respuesta:</p>
+  <% } else { %><h3 class="rsvp">Confirma tu asistencia</h3><% } %>
+  <form method="post" class="rsvp-form">
+    <label><input type="radio" name="respuesta" value="si" checked> ¡Sí asistiré!</label>
+    <label><input type="radio" name="respuesta" value="no"> No podré asistir</label>
+    <div id="num"><label>¿Cuántas personas asistirán?
+      <select name="asistentes"><% for (let i = 1; i <= guest.passes; i++) { %><option value="<%= i %>" <%= (guest.confirmed||guest.passes) === i ? 'selected' : '' %>><%= i %></option><% } %></select></label></div>
+    <textarea name="mensaje" maxlength="300" placeholder="Mensaje o felicitación (opcional)"><%= guest.message %></textarea>
+    <button class="btn" type="submit">Enviar respuesta</button>
+  </form>
+  <p class="small foot">¡Los esperamos para celebrar juntos esta Navidad! 🎅</p>
+</main>
+<script>
+const s=document.getElementById('snow');for(let i=0;i<40;i++){const d=document.createElement('i');d.textContent='❄';d.style.left=Math.random()*100+'%';d.style.fontSize=(8+Math.random()*14)+'px';d.style.animationDuration=(6+Math.random()*8)+'s';d.style.animationDelay=(-Math.random()*10)+'s';s.appendChild(d)}
+const c=document.getElementById('count'),t=new Date(c.dataset.date);
+function tick(){const ms=t-new Date();if(ms<=0){c.textContent='¡Hoy celebramos! 🎉';return}
+const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+c.innerHTML=`<div><b>${d}</b>días</div><div><b>${h}</b>horas</div><div><b>${m}</b>min</div>`}
+tick();setInterval(tick,30000);
+const num=document.getElementById('num');document.querySelectorAll('[name=respuesta]').forEach(r=>r.onchange=()=>{num.style.display=document.querySelector('[name=respuesta]:checked').value==='si'?'block':'none'});
+</script></body></html>

@@ -1,0 +1,13 @@
+[build]
+  publish = "public"
+  command = "echo listo"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "zisi"
+  included_files = ["views/**", "app.js"]
+
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200

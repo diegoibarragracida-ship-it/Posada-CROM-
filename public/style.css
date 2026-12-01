@@ -1,0 +1,31 @@
+*{box-sizing:border-box}body{margin:0;font-family:'Cormorant Garamond',serif;color:#f6efe0}
+.inv{min-height:100vh;background:radial-gradient(ellipse at top,#1d5a3a,#0d2c1d 70%);padding:24px 14px;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}.snow i{position:absolute;top:-30px;color:#fff;opacity:.7;font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.card{position:relative;max-width:520px;margin:0 auto;padding:34px 24px;text-align:center;background:rgba(10,30,20,.78);border:2px solid #d4af37;border-radius:22px;box-shadow:0 0 0 6px rgba(139,0,0,.55),0 20px 50px rgba(0,0,0,.5)}
+.garland{font-size:26px;letter-spacing:6px}.small{margin:6px 0;font-size:18px;opacity:.9}.host{font-size:30px;margin:4px 0;color:#d4af37}
+.script{font-family:'Great Vibes',cursive;font-size:62px;margin:0;color:#ff5a5a;text-shadow:0 2px 12px rgba(0,0,0,.6);line-height:1.1}
+.divider{color:#d4af37;font-size:24px;margin:8px 0}.for{margin:10px 0 0;font-size:16px;text-transform:uppercase;letter-spacing:3px}
+.guest{font-size:30px;margin:4px 0;color:#fff}.details{margin:18px 0;display:grid;gap:10px;font-size:20px}
+.details span{margin-right:8px}.count{display:flex;justify-content:center;gap:14px;margin:16px 0;font-size:14px;text-transform:uppercase}
+.count div{background:#8b0000;border:1px solid #d4af37;border-radius:12px;padding:8px 14px;min-width:70px}.count b{display:block;font-size:30px}
+hr{border:0;border-top:1px dashed #d4af37;margin:22px 0}.rsvp{font-size:26px;color:#d4af37;margin:0 0 10px}
+.rsvp-form{display:grid;gap:12px;text-align:left;font-size:19px}.rsvp-form label{display:block}
+textarea,select,input{width:100%;padding:11px;border-radius:10px;border:1px solid #d4af37;background:#fffaf0;color:#222;font:inherit}
+.rsvp-form input[type=radio]{width:auto;margin-right:8px}
+.btn{display:inline-block;background:linear-gradient(#c0392b,#8b0000);color:#fff;border:1px solid #d4af37;border-radius:30px;padding:12px 26px;font:600 18px 'Cormorant Garamond',serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:#d4af37}.thanks{color:#9fe6a0;font-size:20px}.status{font-size:20px;font-weight:600}
+.status.confirmado{color:#9fe6a0}.status.declinado{color:#ff9d9d}.foot{margin-top:18px}
+.adm{background:#f4f1ea;color:#222;font-family:system-ui,sans-serif;padding:16px;min-height:100vh}
+.adm header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.adm h1{margin:0;color:#8b0000;font-size:22px}
+.adm .btn{font:600 14px system-ui;padding:9px 16px}.adm .btn.ghost{color:#8b0000;border-color:#8b0000}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:16px 0}
+.stats div{background:#fff;border-radius:12px;padding:12px;text-align:center;font-size:13px;box-shadow:0 1px 4px #0002}.stats b{display:block;font-size:26px;color:#1d5a3a}
+.stats .no b{color:#b00020}.panel{background:#fff;border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 1px 4px #0002}.panel h2{margin:0 0 10px;font-size:17px}
+.add,.filters{display:flex;gap:8px;flex-wrap:wrap}.add textarea{flex:1;min-width:220px}.add input{width:80px}.filters input,.filters select{width:auto;flex:1;min-width:140px}
+.adm textarea,.adm input,.adm select{background:#fff;border:1px solid #ccc;font-size:14px;padding:9px}
+.tbl{overflow-x:auto;margin-top:12px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid #eee;text-align:left;vertical-align:middle}
+th{background:#faf7f0}td input{width:60px}.inl{display:flex;gap:4px}.msg{max-width:200px;font-style:italic}
+.tag{padding:3px 10px;border-radius:20px;font-size:12px;color:#fff;background:#999}.tag.confirmado{background:#1d7a46}.tag.declinado{background:#b00020}
+.acts{display:flex;gap:4px;flex-wrap:wrap}.acts form{margin:0}.mini{background:#eee;border:1px solid #ccc;border-radius:8px;padding:6px 9px;cursor:pointer;font-size:12px;color:#222;text-decoration:none}.del{color:#b00020}
+.login{max-width:340px;margin:18vh auto;background:#fff;padding:26px;border-radius:16px;display:grid;gap:12px;text-align:center;box-shadow:0 4px 20px #0003}.err{color:#b00020;margin:0}

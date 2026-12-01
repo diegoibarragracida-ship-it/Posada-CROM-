@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panel · Posada CROM</title><link rel="stylesheet" href="/style.css"></head>
+<body class="adm"><header><h1>🎄 Posada CROM · Invitados</h1>
+<div><a class="btn ghost" href="/admin/export.csv">Exportar CSV</a>
+<form method="post" action="/admin/logout" style="display:inline"><button class="btn ghost">Salir</button></form></div></header>
+<section class="stats">
+<div><b><%= stats.invitados %></b>Invitados</div><div><b><%= stats.pases %></b>Pases</div>
+<div class="ok"><b><%= stats.personas %></b>Personas confirmadas</div><div><b><%= stats.confirmados %></b>Familias ✓</div>
+<div><b><%= stats.pendientes %></b>Pendientes</div><div class="no"><b><%= stats.declinados %></b>Declinaron</div>
+<div><b><%= stats.asistieron %></b>Ya llegaron</div></section>
+<section class="panel"><h2>Agregar invitados</h2>
+<form method="post" action="/admin/guests" class="add"><textarea name="name" rows="3" placeholder="Un nombre por línea (ej. Familia López)" required></textarea>
+<input type="number" name="passes" min="1" value="2" title="Pases"><button class="btn">Agregar</button></form></section>
+<section class="panel"><form class="filters" method="get"><input name="q" value="<%= q %>" placeholder="Buscar nombre">
+<select name="estado" onchange="this.form.submit()"><option value="">Todos</option><% ['pendiente','confirmado','declinado'].forEach(s=>{ %><option <%= f===s?'selected':'' %>><%= s %></option><% }) %></select><button class="btn ghost">Buscar</button></form>
+<div class="tbl"><table><thead><tr><th>Invitado</th><th>Pases</th><th>Estado</th><th>Conf.</th><th>Mensaje</th><th>Llegó</th><th>Acciones</th></tr></thead><tbody>
+<% guests.forEach(g => { const link = base + '/i/' + g.code; const wa = 'https://wa.me/?text=' + encodeURIComponent('🎄 ' + EVENT.host + ' te invita a la Posada CROM. Abre tu invitación y confirma aquí: ' + link); %>
+<tr><td><b><%= g.name %></b></td>
+<td><form method="post" action="/admin/guests/<%= g._id %>/passes" class="inl"><input type="number" min="1" name="passes" value="<%= g.passes %>"><button class="mini">↻</button></form></td>
+<td><span class="tag <%= g.status %>"><%= g.status %></span></td><td><%= g.confirmed %></td><td class="msg"><%= g.message %></td>
+<td><form method="post" action="/admin/guests/<%= g._id %>/attended"><button class="mini"><%= g.attended ? '✅' : '⬜' %></button></form></td>
+<td class="acts"><button class="mini" data-link="<%= link %>" onclick="navigator.clipboard.writeText(this.dataset.link);this.textContent='✔'">Copiar</button>
+<a class="mini" target="_blank" href="<%= wa %>">WhatsApp</a><a class="mini" target="_blank" href="/i/<%= g.code %>">Ver</a>
+<form method="post" action="/admin/guests/<%= g._id %>/delete" onsubmit="return confirm('¿Eliminar este invitado?')"><button class="mini del">🗑</button></form></td></tr>
+<% }) %><% if (!guests.length) { %><tr><td colspan="7" style="text-align:center">Sin invitados</td></tr><% } %></tbody></table></div></section></body></html>
