@@ -19,8 +19,8 @@ const isAdmin = req => { const [exp, sig] = (getCookie(req, 'adm') || '').split(
   const ok = sign(exp); return sig.length === ok.length && crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(ok)); };
 const setAdmin = res => { const exp = String(Date.now() + 8 * 3600 * 1000); res.setHeader('Set-Cookie', `adm=${exp}.${sign(exp)}; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=28800`); };
 
-const EVENT = { host: 'Lic. Alfredo Hernández Ávila', title: 'Posada CROM', date: '2026-12-18T18:00:00-06:00',
-  dateText: 'Viernes 18 de diciembre de 2026', time: '6:00 PM', place: 'Instalaciones de la CROM, Orizaba, Veracruz',
+const EVENT = { host: 'Lic. Alfredo Hernández Ávila', title: 'Posada CROM', date: '2026-12-17T18:00:00-06:00',
+  dateText: 'Jueves 17 de diciembre de 2026', time: '6:00 PM', place: 'Instalaciones de la CROM, Orizaba, Veracruz',
   maps: process.env.MAPS_URL || '#' };
 
 const Guest = mongoose.model('Guest', new mongoose.Schema({
